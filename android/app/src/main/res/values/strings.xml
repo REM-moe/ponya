@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Ponya</string>
+    <string name="widget_2x2">Ponya small</string>
+    <string name="widget_4x2">Ponya wide</string>
+    <string name="widget_4x4">Ponya large</string>
+    <string name="widget_desc">A widget built around a real 3D object. Design it in the Ponya app.</string>
+    <color name="lime">#CDEF7A</color>
+</resources>

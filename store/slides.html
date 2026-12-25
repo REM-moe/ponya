@@ -1,0 +1,114 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ponya store listing images</title>
+<!-- Open with ?n=1..5 for a phone screenshot (1080x1920) or ?n=f for the feature graphic (1024x500). -->
+<style>
+  @font-face { font-family: Flex; src: url(../android/app/src/main/res/font/google_sans_flex.ttf); font-weight: 100 1000; }
+  html, body { margin: 0; }
+  body { overflow: hidden; font-family: Flex, sans-serif; color: #1b1c15; background: #fff; }
+  section { display: none; position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+  /* white stays in charge: soft colour only in the corners, a few doodles */
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .85; }
+  .b1 { width: 520px; height: 520px; left: -220px; top: -180px; background: var(--a); }
+  .b2 { width: 460px; height: 460px; right: -200px; top: 380px; background: var(--b); }
+  .b3 { width: 560px; height: 560px; left: -260px; bottom: -200px; background: var(--c); }
+  .b4 { width: 420px; height: 420px; right: -160px; bottom: -120px; background: var(--a); }
+  .ring { position: absolute; left: 150px; top: 430px; width: 780px; height: 780px; border-radius: 50%; background: radial-gradient(closest-side, var(--ring) 0 62%, var(--ring2) 62% 80%, transparent 80%); }
+  h1 { margin: 0; position: absolute; left: 0; right: 0; top: 130px; text-align: center; font-size: 124px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; font-variation-settings: "ROND" 100; z-index: 3; }
+  h1 span { display: block; background: linear-gradient(90deg, var(--t1), var(--t2)); -webkit-background-clip: text; color: transparent; }
+  img, svg { position: absolute; display: block; }
+  .hero { filter: drop-shadow(0 36px 34px rgba(40, 40, 20, .16)); }
+  .w { filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .14)); }
+  .cut { clip-path: inset(14% 6% 6% 6%); }
+  .ui { object-fit: cover; object-position: top; border-radius: 56px; box-shadow: 0 24px 60px rgba(0, 0, 0, .14); }
+  .credit { display: none; position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; font-size: 24px; font-weight: 500; color: #9a9a92; }
+  #sf { width: 1024px; height: 500px; }
+  #sf h1 { position: absolute; left: 70px; right: auto; top: 96px; text-align: left; font-size: 104px; }
+  #sf p { position: absolute; left: 76px; top: 318px; margin: 0; font-size: 40px; font-weight: 600; color: #5c6150; }
+</style>
+
+<template id="doodles">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 560 l14 36 36 14 -36 14 -14 36 -14 -36 -36 -14 36 -14z" fill="#ffd36e"/>
+    <path d="M930 470 l10 26 26 10 -26 10 -10 26 -10 -26 -26 -10 26 -10z" fill="#ff9f7a"/>
+    <path d="M965 1040 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8z" fill="#7cc7d6"/>
+    <path d="M70 1010 q22 -34 44 0 t44 0 t44 0" stroke="#8aa64a" stroke-width="9"/>
+    <path d="M880 250 q18 -28 36 0 t36 0" stroke="#ffb59c" stroke-width="8"/>
+    <path d="M96 300 l26 -16 M150 372 l8 -30 M905 800 l30 10 M992 720 l-10 28 M70 1240 l28 8 M1000 1180 l-24 18" stroke="#b8c4ff" stroke-width="9"/>
+    <circle cx="200" cy="470" r="11" fill="#f6b8e0"/><circle cx="860" cy="640" r="9" fill="#cdef7a"/><circle cx="60" cy="760" r="8" fill="#ffd36e"/><circle cx="1010" cy="900" r="10" fill="#f6b8e0"/>
+  </svg>
+</template>
+
+<section id="s1" style="--a: #dff0b4; --b: #ffe0c8; --c: #cdeaf0; --ring: #f4f8df; --ring2: #fbfdf2; --t1: #8aa64a; --t2: #5fb59a">
+  <div class="ring"></div>
+  <h1>3D Widgets<span>that feel alive</span></h1>
+  <!-- the same model at three angles, so a still picture reads as "this turns" -->
+  <img class="hero" src="assets/turn/potion-82.png" style="width: 640px; left: -110px; top: 300px">
+  <img class="hero" src="assets/turn/potion-40.png" style="width: 640px; left: 550px; top: 300px">
+  <img class="hero" src="assets/turn/potion-8.png" style="width: 1180px; left: -50px; top: 330px">
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="#8aa64a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 0; top: 0">
+    <path d="M250 1190 q290 110 580 0" stroke-dasharray="2 26"/>
+    <path d="M800 1166 l34 22 -38 20"/>
+  </svg>
+  <img class="w" src="assets/widgets/potion-clock-4x2.png" style="width: 760px; left: 80px; top: 1300px; rotate: -2deg">
+  <img class="w" src="assets/widgets/frog-battery-2x2.png" style="width: 280px; left: 740px; top: 1205px; rotate: 6deg">
+  <div class="credit">3D models: Mushroom Potion and Magical Find by Ergoni, CC BY 4.0</div>
+</section>
+
+<section id="s2" style="--a: #ffe0ea; --b: #fff0c8; --c: #e4dcff; --ring: #fff3f6; --ring2: #fffafb; --t1: #e0708f; --t2: #f0a35c">
+  <h1>Real Widgets<span>with a 3D face</span></h1>
+  <img class="w" src="assets/widgets/juice-day-4x2.png" style="width: 820px; left: 130px; top: 470px; rotate: -3deg">
+  <img class="w" src="assets/widgets/halloween-countdown-4x2.png" style="width: 820px; left: 130px; top: 1040px; rotate: 2deg">
+  <img class="w" src="assets/widgets/frog-battery-2x2.png" style="width: 300px; left: 90px; top: 1510px; rotate: -5deg">
+  <img class="w" src="assets/widgets/potion-clock-4x2.png" style="width: 560px; left: 440px; top: 1530px; rotate: 3deg">
+  <div class="credit">3D models by Ergoni and LeafChan, CC BY 4.0</div>
+</section>
+
+<section id="s3" style="--a: #ffe6cc; --b: #fff3c4; --c: #ffd9d0; --ring: #fff4e6; --ring2: #fffaf3; --t1: #e8843c; --t2: #e0b23a">
+  <div class="ring" style="top: 380px"></div>
+  <h1>Stack Moves<span>loop them</span></h1>
+  <img class="cut" src="assets/models/bunny.png" style="width: 700px; left: 20px; top: 470px; opacity: .2; rotate: -12deg">
+  <img class="cut" src="assets/models/bunny.png" style="width: 800px; left: 100px; top: 400px; opacity: .45; rotate: -6deg">
+  <img class="hero cut" src="assets/models/bunny.png" style="width: 900px; left: 160px; top: 330px; rotate: 3deg">
+  <img class="ui" src="assets/ui/motion.png" style="width: 900px; left: 90px; top: 1010px">
+  <div class="credit">3D model: Choco Bunny by Ergoni, CC BY 4.0</div>
+</section>
+
+<section id="s4" style="--a: #e2dcff; --b: #ffd9ef; --c: #d2e8ff; --ring: #f4f0ff; --ring2: #faf8ff; --t1: #8a6fe0; --t2: #d86fb8">
+  <div class="ring" style="top: 330px"></div>
+  <h1>Your 3D Files<span>your photos</span></h1>
+  <img class="hero cut" src="assets/models/cloud.png" style="width: 820px; left: 130px; top: 310px; rotate: 4deg">
+  <img class="ui" src="assets/ui/models.png" style="width: 800px; height: 730px; left: 140px; top: 1060px">
+  <div class="credit">3D model: Cloud Station by Alexa Kruckenberg, CC BY 4.0</div>
+</section>
+
+<section id="s5" style="--a: #e3f2c0; --b: #ffe0c8; --c: #e4dcff; --ring: #f6f9ea; --ring2: #fcfdf6; --t1: #6f9a2f; --t2: #5fb59a">
+  <h1>Made by Artists<span>credited in the app</span></h1>
+  <img class="hero" src="assets/models/halloween.png" style="width: 620px; left: -30px; top: 400px; rotate: -5deg">
+  <img class="hero" src="assets/models/juice.png" style="width: 560px; left: 520px; top: 420px; rotate: 5deg">
+  <img class="ui" src="assets/ui/credits.png" style="width: 820px; height: 800px; left: 130px; top: 1000px">
+</section>
+
+<section id="sf" style="--a: #dff0b4; --b: #ffe0c8; --c: #cdeaf0; --t1: #8aa64a; --t2: #5fb59a">
+  <div class="blob" style="width: 380px; height: 380px; left: -160px; top: -160px; background: var(--a)"></div>
+  <div class="blob" style="width: 380px; height: 380px; right: -120px; bottom: -160px; background: var(--b)"></div>
+  <div class="blob" style="width: 300px; height: 300px; left: 300px; bottom: -200px; background: var(--c)"></div>
+  <h1>Ponya<span>3D widgets</span></h1>
+  <p>that feel alive</p>
+  <img class="hero" src="assets/models/potion.png" style="width: 520px; left: 500px; top: -30px; rotate: -6deg">
+  <img class="w" src="assets/widgets/frog-battery-2x2.png" style="width: 150px; left: 850px; top: 250px; rotate: 7deg">
+  <svg width="1024" height="500" viewBox="0 0 1024 500" fill="none" stroke-linecap="round">
+    <path d="M470 90 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8z" fill="#ffd36e"/>
+    <path d="M960 110 l7 17 17 7 -17 7 -7 17 -7 -17 -17 -7 17 -7z" fill="#ff9f7a"/>
+    <path d="M430 400 q16 -24 32 0 t32 0" stroke="#8aa64a" stroke-width="7"/>
+    <circle cx="520" cy="440" r="8" fill="#f6b8e0"/><circle cx="40" cy="450" r="7" fill="#7cc7d6"/>
+  </svg>
+</section>
+
+<script>
+  const n = new URLSearchParams(location.search).get('n') || '1';
+  const s = document.getElementById('s' + n);
+  if (n !== 'f') s.prepend(document.getElementById('doodles').content.cloneNode(true));
+  s.style.display = 'block';
+</script>

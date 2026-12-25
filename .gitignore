@@ -1,0 +1,33 @@
+# signing keys and machine settings: never commit
+android/upload.jks
+android/keystore.properties
+android/local.properties
+*.jks
+*.keystore
+.env
+
+# build output
+android/build/
+android/app/build/
+android/.gradle/
+android/.kotlin/
+*.apk
+*.aab
+video/node_modules/
+video/out/
+.DS_Store
+
+# heavy test models: downloaded or generated, not ours to redistribute (see bench/README)
+android/app/src/bench/assets/
+bench/*.glb
+bench/khronos/
+
+# early mock-ups and scratch files that are not part of the app
+/*.html
+!/privacy.html
+/img/
+store/old/
+store/old2/
+store/raw/
+store/ponya-1-turn.png
+store/ponya-4-files.png

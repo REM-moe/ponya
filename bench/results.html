@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ponya speed: before and after</title>
+<style>
+  body { font: 17px/1.5 -apple-system, system-ui, sans-serif; color: #1c1d18; background: #fafaf4; max-width: 760px; margin: 48px auto; padding: 0 24px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  .sub { color: #6b6d60; margin: 0 0 28px; }
+  h2 { font-size: 19px; margin: 36px 0 10px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid #eeeee6; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #6b6d60; }
+  td.n { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .good { color: #2f7d32; } .bad { color: #b3441e; }
+  .bar { height: 26px; border-radius: 8px; background: #c9cbbd; margin: 6px 0 2px; }
+  .bar.new { background: #8aa64a; }
+  .row { display: grid; grid-template-columns: 90px 1fr 70px; align-items: center; gap: 12px; }
+  .note { color: #6b6d60; font-size: 15px; }
+  li { margin: 6px 0; }
+</style>
+
+<h1>Ponya speed: before and after</h1>
+<p class="sub">Galaxy Z Flip3, three "Always" widgets on the home screen (frog, juice shop, imported beast). Each build installed, app opened, then home. Measured 25 Dec 2026.</p>
+
+<h2>Home-screen redraws per second</h2>
+<div class="row"><span>Before</span><div class="bar" style="width: 44%"></div><b>about 9</b></div>
+<div class="row"><span>After</span><div class="bar new" style="width: 100%"></div><b>about 20</b></div>
+<p class="note">Counted by Android itself: how many times the home screen redrew in 10 seconds, two runs each. Before: 86 and 90. After: 201 and 198. The home screen redraws whenever any widget gets a new picture, so this is the motion you see across all three widgets together, not per widget.</p>
+
+<h2>All numbers</h2>
+<table>
+  <tr><th>Measure</th><th>Before (build in Play review)</th><th>After (test build)</th><th>Change</th></tr>
+  <tr><td>Home-screen redraws in 10 s</td><td class="n">86, 90</td><td class="n">201, 198</td><td class="n good">2.3 times more</td></tr>
+  <tr><td>Ponya's processor use (one core = 100%)</td><td class="n">97%</td><td class="n">66%</td><td class="n good">about a third less</td></tr>
+  <tr><td>Home screen's processor use</td><td class="n">14%</td><td class="n">34%</td><td class="n bad">higher: it is drawing more frames</td></tr>
+  <tr><td>Rounds of all three widgets per second</td><td class="n">not logged in old build</td><td class="n">9 to 10</td><td class="n">see note</td></tr>
+  <tr><td>Wait lost between frames</td><td class="n">about 50 ms</td><td class="n">0 ms</td><td class="n good">gone</td></tr>
+  <tr><td>Resting picture, longest side</td><td class="n">640 px</td><td class="n">1080 px</td><td class="n good">sharper</td></tr>
+  <tr><td>Object drawn at (resting, big widget)</td><td class="n">480 px</td><td class="n">960 px</td><td class="n good">sharper</td></tr>
+</table>
+<p class="note">Note: one "round" draws each of the three widgets once, so each single widget still only gets a new picture 9 to 10 times a second. That is why it is better but not yet smooth. The "wait lost" figure for the old behaviour was measured on an in-between build with two widgets, not on the Play build itself.</p>
+
+<h2>What changed</h2>
+<ul>
+  <li>The app's own previews no longer keep drawing behind the home screen (this was stealing about half the time).</li>
+  <li>The widget's background is painted once and reused for every frame.</li>
+  <li>Resting widgets are sent at full sharpness; moving frames stay small.</li>
+  <li>The "Add to Home screen?" box shows the real widget, not a grey block.</li>
+</ul>
+
+<h2>Still not smooth</h2>
+<p>Each widget costs about 25 ms per frame and they take turns. One widget alone should reach about 30 a second, two about 17 (worked out, not measured). Getting three widgets smooth needs the bigger rework: send only the object each frame and leave the background as a fixed layer.</p>

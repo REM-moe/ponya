@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ponya store listing image</title>
+<style>
+  @font-face { font-family: Flex; src: url(../android/app/src/main/res/font/google_sans_flex.ttf); font-weight: 100 1000; }
+  html, body { margin: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; position: relative; font-family: Flex, sans-serif; background: var(--bg); color: var(--ink); }
+  h1 { margin: 0; position: absolute; left: 0; right: 0; top: 110px; text-align: center; font-size: 104px; line-height: 1.06; font-weight: 800; letter-spacing: -0.035em; font-variation-settings: "ROND" 100; z-index: 5; }
+  h1 span { display: block; color: var(--soft); }
+  img { position: absolute; display: block; }
+  .w { border-radius: 74px; box-shadow: 0 30px 70px rgba(0, 0, 0, .28); }
+  .ui { border-radius: 56px; box-shadow: 0 30px 70px rgba(0, 0, 0, .22); }
+  .hero { filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .3)); }
+  .stars { position: absolute; inset: 0; background-image: radial-gradient(circle, #fff 0 2px, transparent 3px), radial-gradient(circle, #fff 0 1.5px, transparent 2.5px), radial-gradient(circle, #fff 0 3px, transparent 4px); background-size: 310px 290px, 190px 230px, 530px 610px; background-position: 40px 60px, 120px 10px, 260px 330px; opacity: .55; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); padding: 26px 54px; border-radius: 999px; background: var(--ink); color: var(--bg0); font-size: 46px; font-weight: 700; white-space: nowrap; }
+  section { display: none; position: absolute; inset: 0; background: var(--bg); color: var(--ink); }
+</style>
+
+<section id="s1" style="--bg: linear-gradient(170deg, #0b1026 0%, #43217a 70%, #7a3aa8 100%); --ink: #fff; --soft: #b9a6e8">
+  <div class="stars"></div>
+  <h1>3D Widgets<span>that Move</span></h1>
+  <img class="hero" src="raw/hero/dino.png" style="width: 1180px; left: -30px; top: 300px">
+  <img class="w" src="raw/w-clock.png" style="width: 860px; left: 110px; top: 1290px">
+  <img class="w" src="raw/w-battery.png" style="width: 300px; left: 730px; top: 1030px; transform: rotate(7deg); border-radius: 50px">
+</section>
+
+<section id="s2" style="--bg: linear-gradient(180deg, #fff6e9 0%, #ffe1c4 100%); --ink: #1b1c15; --soft: #b08a66">
+  <h1>Real Widgets<span>with a 3D Face</span></h1>
+  <img class="w" src="raw/w-clock.png" style="width: 860px; left: 110px; top: 420px">
+  <img class="w" src="raw/w-weather.png" style="width: 415px; left: 110px; top: 1010px">
+  <img class="w" src="raw/w-battery.png" style="width: 415px; left: 555px; top: 1010px">
+  <img class="w" src="raw/w-countdown.png" style="width: 860px; left: 110px; top: 1610px">
+</section>
+
+<section id="s3" style="--bg: linear-gradient(180deg, #fff7d6 0%, #ffd766 100%); --ink: #1b1c15; --soft: #a8862a">
+  <h1>Stack Moves<span>Loop Them</span></h1>
+  <img src="raw/hero/duck.png" style="width: 620px; left: -110px; top: 640px; opacity: .22; transform: rotate(-14deg)">
+  <img src="raw/hero/duck.png" style="width: 720px; left: 60px; top: 470px; opacity: .45; transform: rotate(-6deg)">
+  <img class="hero" src="raw/hero/duck.png" style="width: 880px; left: 260px; top: 330px; transform: rotate(5deg)">
+  <img class="ui" src="raw/f-steps.png" style="width: 940px; left: 70px; top: 1250px">
+</section>
+
+<section id="s4" style="--bg: linear-gradient(180deg, #ffe6ef 0%, #ffc2d6 100%); --ink: #3b1526; --soft: #c2607f">
+  <h1>Your Own 3D Files<span>Your Own Photos</span></h1>
+  <img class="ui" src="raw/f-models.png" style="width: 820px; left: 130px; top: 1020px">
+  <img class="hero" src="raw/hero/donut.png" style="width: 820px; left: 130px; top: 290px; transform: rotate(-8deg)">
+</section>
+
+<section id="s5" style="--bg: linear-gradient(180deg, #fff 0%, #fff 45%, #e6f5d0 100%); --ink: #1b1c15; --soft: #6f9a2f; --bg0: #fff">
+  <h1>Free. No Ads.<span>No Account.</span></h1>
+  <img src="../brand/panda-b.png" style="width: 900px; left: 90px; top: 330px; mix-blend-mode: multiply">
+  <img class="w" src="raw/w-donut.png" style="width: 520px; left: 30px; top: 1250px; transform: rotate(-4deg); border-radius: 44px">
+  <img class="w" src="raw/w-countdown.png" style="width: 520px; left: 530px; top: 1330px; transform: rotate(4deg); border-radius: 44px">
+  <div class="pill" style="top: 1730px">Make your first widget in a minute</div>
+</section>
+
+<script>
+  document.getElementById('s' + new URLSearchParams(location.search).get('n')).style.display = 'block';
+</script>
